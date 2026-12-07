@@ -1,1 +1,6 @@
+/brand/next /brand/ 301
+/brand/next/ /brand/ 301
+/brand/next/* /brand/:splat 301
+/brand/v6 /brand/ 301
+/brand/v6/ /brand/ 301
 /* /index.html 200

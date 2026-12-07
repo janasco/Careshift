@@ -3,132 +3,578 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CareShift brand system</title>
+    <title>CareShift — The Shift Cut (v6)</title>
+    <meta name="description" content="A new brand direction for CareShift: one bold S, cut once, for two shifts and one shared care record." />
+    <meta name="theme-color" content="#092623" />
+    <link rel="icon" href="/brand/icon-caregiver-512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        color-scheme: light;
-        --ink: #0f172a;
-        --muted: #64748b;
-        --teal: #0f766e;
-        --coral: #fb7185;
-        --line: #e2e8f0;
-        --bg: #f8fafc;
+        --ink: #092623;
+        --teal: #0e6b62;
+        --coral: #f26d7d;
+        --cream: #f6f1e7;
+        --mint: #cfe9e2;
+        --muted: #60706a;
+        --line: rgba(9, 38, 35, 0.14);
+        --radius: 22px;
       }
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background:
-          radial-gradient(900px 380px at 85% -80px, #ccfbf1 0%, transparent 70%),
-          var(--bg);
+        background: var(--cream);
         color: var(--ink);
-        font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font: 16px/1.6 "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
-      main { max-width: 1120px; margin: 0 auto; padding: 48px 20px 80px; }
-      .eyebrow { color: var(--teal); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-      h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.02; letter-spacing: -0.045em; margin: 10px 0 14px; }
-      .lead { color: var(--muted); margin: 0 0 30px; max-width: 700px; font-size: 1.02rem; }
-      .logos { display: grid; gap: 18px; margin-bottom: 38px; }
-      .logo-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 14px 40px rgb(15 23 42 / 0.06); }
-      .logo-card img { width: 100%; display: block; }
-      .logo-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
-      .logo-label a { color: var(--teal); font-weight: 700; text-decoration: none; }
-      .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-      .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 8px 24px rgb(15 23 42 / 0.05); }
-      h2 { margin: 0 0 4px; font-size: 1.25rem; }
-      .sub { color: var(--muted); margin: 0 0 18px; font-size: 0.9rem; }
-      .icon-row { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
-      .icon-row img { width: 136px; height: 136px; border-radius: 30px; border: 1px solid var(--line); }
-      .icon-copy { color: var(--muted); font-size: 0.85rem; }
-      .feature { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; }
-      .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-      .links a {
-        color: var(--teal);
-        border: 1px solid #99f6e4;
-        background: #f0fdfa;
-        border-radius: 999px;
-        padding: 7px 12px;
-        font-weight: 650;
-        font-size: 0.82rem;
+      a { color: inherit; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 0;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        font-size: 1.15rem;
         text-decoration: none;
       }
-      .links a:hover { background: #ccfbf1; }
-      .note { margin-top: 34px; color: var(--muted); font-size: 0.85rem; max-width: 780px; }
-      code { background: #f1f5f9; border-radius: 5px; padding: 2px 5px; }
+      .nav-brand img { width: 38px; height: 38px; border-radius: 10px; }
+      .nav-meta {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .nav-meta a { text-decoration: none; border-bottom: 1px solid transparent; }
+      .nav-meta a:hover { border-color: var(--ink); }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 54px;
+        align-items: center;
+        padding: 78px 0 74px;
+      }
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--teal);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(3.1rem, 6.4vw, 5.65rem);
+        line-height: 0.94;
+        letter-spacing: -0.065em;
+        font-weight: 800;
+      }
+      h1 em { font-style: normal; color: var(--coral); }
+      .lede {
+        margin: 26px 0 0;
+        max-width: 560px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.7;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--cream);
+        font-size: 0.86rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        border: 1px solid var(--ink);
+      }
+      .button.secondary { background: transparent; color: var(--ink); }
+      .button:hover { transform: translateY(-1px); }
+
+      .hero-visual {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 0.62fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .icon-card {
+        border-radius: 30px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--ink);
+      }
+      .icon-card img { width: 100%; height: auto; }
+      .icon-card.small { align-self: end; border-radius: 22px; background: var(--cream); }
+      .hero-note {
+        position: absolute;
+        left: 20px;
+        bottom: 18px;
+        color: var(--cream);
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      section { padding: 72px 0; border-top: 1px solid var(--line); }
+      .section-head {
+        display: grid;
+        grid-template-columns: 0.42fr 1fr;
+        gap: 34px;
+        margin-bottom: 38px;
+      }
+      .section-num {
+        color: var(--coral);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3.6vw, 3.2rem);
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+        font-weight: 800;
+      }
+      .section-copy { max-width: 680px; margin: 12px 0 0; color: var(--muted); }
+      .section-copy strong { color: var(--ink); }
+
+      .idea-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .idea {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .idea .k {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: var(--coral);
+        color: var(--cream);
+        font-size: 0.72rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .idea h3 { margin: 0 0 6px; font-size: 1.06rem; letter-spacing: -0.025em; }
+      .idea p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+
+      .icons-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .asset-card {
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.24);
+      }
+      .asset-card .pad { padding: 26px; }
+      .asset-card img { width: 100%; height: auto; }
+      .asset-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 22px;
+        border-top: 1px solid var(--line);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .asset-label span:last-child { color: var(--muted); font-weight: 600; }
+      .asset-label a { color: var(--teal); text-decoration: none; border-bottom: 1px solid transparent; }
+      .asset-label a:hover { border-color: var(--teal); }
+
+      .lockups { display: grid; gap: 18px; }
+      .lockup-card {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.24);
+      }
+      .lockup-card img { width: 100%; }
+      .lockup-card.dark { background: var(--ink); border-color: var(--ink); }
+      .lockup-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 20px;
+        border-top: 1px solid var(--line);
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+      .lockup-card.dark .lockup-meta { border-color: rgba(246, 241, 231, 0.14); color: var(--cream); }
+      .lockup-meta span:last-child { color: var(--muted); font-weight: 600; }
+      .lockup-card.dark .lockup-meta span:last-child { color: rgba(246, 241, 231, 0.55); }
+
+      .features { display: grid; gap: 18px; }
+      .feature-card { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+      .feature-card img { width: 100%; }
+
+      .system-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 34px;
+        align-items: start;
+      }
+      .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .swatch { aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--line); position: relative; }
+      .swatch span {
+        position: absolute;
+        left: 10px;
+        bottom: 8px;
+        font-size: 0.58rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .type-spec { margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+      .type-spec .aa { font-size: 4.5rem; line-height: 1; font-weight: 800; letter-spacing: -0.06em; }
+      .type-spec .meta { margin-top: 12px; color: var(--muted); font-size: 0.84rem; }
+      .type-spec .meta strong { color: var(--ink); }
+
+      .download-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 22px;
+        margin-top: 26px;
+      }
+      .download-list a {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+      .download-list a span { color: var(--muted); font-weight: 600; }
+      .download-list a:hover { color: var(--teal); }
+
+      .callout {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 28px;
+        align-items: center;
+        padding: 30px;
+        border-radius: 26px;
+        background: var(--ink);
+        color: var(--cream);
+      }
+      .callout p { margin: 0; color: rgba(246, 241, 231, 0.68); font-size: 0.92rem; max-width: 720px; }
+      .callout strong { color: var(--cream); }
+      .callout .button { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+      footer { padding: 34px 0 54px; color: var(--muted); font-size: 0.78rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+      footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
+
+      @media (max-width: 980px) {
+        .hero { grid-template-columns: 1fr; gap: 34px; padding: 54px 0 52px; }
+        .hero-visual { max-width: 620px; }
+        .section-head { grid-template-columns: 1fr; gap: 8px; }
+        .idea-grid { grid-template-columns: 1fr; }
+        .icons-grid { grid-template-columns: 1fr; }
+        .system-grid { grid-template-columns: 1fr; }
+        .callout { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 620px) {
+        .nav-meta span { display: none; }
+        .hero-visual { grid-template-columns: 1fr; }
+        .hero-note { display: none; }
+        .download-list { grid-template-columns: 1fr; }
+        .swatches { grid-template-columns: repeat(3, 1fr); }
+      }
     </style>
   </head>
   <body>
+    <header>
+      <div class="wrap nav">
+        <a class="nav-brand" href="/">
+          <img src="/brand/icon-caregiver-512.png" alt="" />
+          CareShift
+        </a>
+        <div class="nav-meta">
+          <span>Brand system / v6 · Selected</span>
+          <a href="/brand/versions/">Version archive</a>
+        </div>
+      </div>
+    </header>
+
     <main>
-      <div class="eyebrow">CareShift brand system</div>
-      <h1>One shared heart.<br />Every shift connected.</h1>
-      <p class="lead">
-        A unique CareShift mark: one heart divided by an S-shaped handoff. The two
-        halves are the two people or shifts sharing care; the coral handoff ribbon
-        keeps them connected. The organizer version nests the mark in a care
-        calendar with a completion badge.
-      </p>
-
-      <div class="logos">
-        <section class="logo-card">
-          <img src="/brand/logo-primary-light.png" alt="CareShift primary logo on light background" />
-          <div class="logo-label">
-            <span>Primary logo · light</span>
-            <a href="/brand/logo-primary-light.png" download>Download 1600×600</a>
+      <div class="wrap hero">
+        <div>
+          <p class="eyebrow">The Shift Cut · Selected brand</p>
+          <h1>One bold S.<br />One clean cut.<br /><em>Two shifts.</em></h1>
+          <p class="lede">
+            A new mark for CareShift. The letter S carries the product — shifts,
+            schedules, handoffs — and a single diagonal cut divides it into two
+            halves. Organizer and caregiver. One shared care record.
+          </p>
+          <div class="actions">
+            <a class="button" href="#assets">View the assets</a>
+            <a class="button secondary" href="#system">The system</a>
           </div>
-        </section>
-        <section class="logo-card">
-          <img src="/brand/logo-primary-dark.png" alt="CareShift primary logo on dark background" />
-          <div class="logo-label">
-            <span>Primary logo · dark</span>
-            <a href="/brand/logo-primary-dark.png" download>Download 1600×600</a>
+        </div>
+        <div class="hero-visual">
+          <div class="icon-card">
+            <img src="/brand/icon-caregiver-1024.png" alt="CareShift Caregiver app icon" />
+            <span class="hero-note">Caregiver / ink</span>
           </div>
-        </section>
+          <div class="icon-card small">
+            <img src="/brand/icon-organizer-1024.png" alt="CareShift Organizer app icon" />
+          </div>
+        </div>
       </div>
 
-      <div class="grid">
-        <section class="card">
-          <h2>CareShift Caregiver</h2>
-          <p class="sub">Shift-heart mark · teal family palette</p>
-          <div class="icon-row">
-            <img src="/brand/caregiver-icon-1024.png" alt="CareShift Caregiver app icon" />
-            <div class="icon-copy">
-              Play Store icon<br />
-              512 × 512 PNG<br />
-              <code>caregiver-icon-512.png</code>
+      <section id="idea">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">01 / The idea</div>
+            <div>
+              <h2>A letter that does the work.</h2>
+              <p class="section-copy">
+                The heart is gone. The new mark is typographic, flat, and built to
+                read at 48 pixels. The diagonal cut is the handoff: the point where
+                one shift ends and the next begins. The two colors are the two
+                roles, sharing one record.
+              </p>
             </div>
           </div>
-          <img class="feature" src="/brand/caregiver-feature-1024x500.png" alt="CareShift Caregiver feature graphic" />
-          <div class="links">
-            <a href="/brand/caregiver-icon-512.png" download>Download 512 icon</a>
-            <a href="/brand/caregiver-icon-1024.png" download>Download 1024 icon</a>
-            <a href="/brand/caregiver-feature-1024x500.png" download>Download feature graphic</a>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2>CareShift Organizer</h2>
-          <p class="sub">Care calendar · teal + navy family palette</p>
-          <div class="icon-row">
-            <img src="/brand/organizer-icon-1024.png" alt="CareShift Organizer app icon" />
-            <div class="icon-copy">
-              Play Store icon<br />
-              512 × 512 PNG<br />
-              <code>organizer-icon-512.png</code>
+          <div class="idea-grid">
+            <div class="idea">
+              <div class="k">01</div>
+              <h3>S for shift</h3>
+              <p>The letter is the product. No medical cross, no heart, no hands — just the shape of a shift changing hands.</p>
+            </div>
+            <div class="idea">
+              <div class="k">02</div>
+              <h3>One cut</h3>
+              <p>A single diagonal slice separates the two halves. It is precise, repeatable, and works at every size.</p>
+            </div>
+            <div class="idea">
+              <div class="k">03</div>
+              <h3>Two roles</h3>
+              <p>Ink and cream for the two apps. Coral is the human thread that stays constant across both.</p>
             </div>
           </div>
-          <img class="feature" src="/brand/organizer-feature-1024x500.png" alt="CareShift Organizer feature graphic" />
-          <div class="links">
-            <a href="/brand/organizer-icon-512.png" download>Download 512 icon</a>
-            <a href="/brand/organizer-icon-1024.png" download>Download 1024 icon</a>
-            <a href="/brand/organizer-feature-1024x500.png" download>Download feature graphic</a>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <p class="note">
-        These are the Play Store listing assets. The Android launcher icons can be
-        updated in the next AAB build once approved. The wordmark uses a geometric
-        sans; the app icons use the same shift-heart mark at different scales.
-      </p>
+      <section id="icons">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">02 / App icons</div>
+            <div>
+              <h2>One mark. Two fields.</h2>
+              <p class="section-copy">
+                The caregiver app sits on ink; the organizer app sits on cream.
+                Same S, same cut, different field. Both are full-bleed 512 × 512
+                PNGs with no transparency or rounded corners.
+              </p>
+            </div>
+          </div>
+          <div class="icons-grid">
+            <div class="asset-card">
+              <div class="pad" style="background: var(--ink)">
+                <img src="/brand/icon-caregiver-512.png" alt="CareShift Caregiver 512 icon" />
+              </div>
+              <div class="asset-label">
+                <a href="/brand/icon-caregiver-512.png" download>Caregiver / 512</a>
+                <span>Ink · cream · coral</span>
+              </div>
+            </div>
+            <div class="asset-card">
+              <div class="pad" style="background: #ece5d8">
+                <img src="/brand/icon-organizer-512.png" alt="CareShift Organizer 512 icon" />
+              </div>
+              <div class="asset-label">
+                <a href="/brand/icon-organizer-512.png" download>Organizer / 512</a>
+                <span>Cream · teal · coral</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lockups">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">03 / Lockups</div>
+            <div>
+              <h2>Editorial, not decorative.</h2>
+              <p class="section-copy">
+                The wordmark is set in Manrope ExtraBold. A coral period ends the
+                name like a signature. The stacked lockup is the primary brand
+                expression; the horizontal lockup is for headers and listings.
+              </p>
+            </div>
+          </div>
+          <div class="lockups">
+            <div class="lockup-card dark">
+              <img src="/brand/logo-stacked-dark.png" alt="CareShift stacked lockup on ink" />
+              <div class="lockup-meta">
+                <span>Stacked / dark</span>
+                <a href="/brand/logo-stacked-dark.png" download style="color: var(--mint); text-decoration: none">Download PNG</a>
+              </div>
+            </div>
+            <div class="lockup-card">
+              <img src="/brand/logo-horizontal-light.png" alt="CareShift horizontal lockup on cream" />
+              <div class="lockup-meta">
+                <span>Horizontal / light</span>
+                <a href="/brand/logo-horizontal-light.png" download style="color: var(--teal); text-decoration: none">Download PNG</a>
+              </div>
+            </div>
+            <div class="lockup-card dark">
+              <img src="/brand/logo-horizontal-dark.png" alt="CareShift horizontal lockup on ink" />
+              <div class="lockup-meta">
+                <span>Horizontal / dark</span>
+                <a href="/brand/logo-horizontal-dark.png" download style="color: var(--mint); text-decoration: none">Download PNG</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="store">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">04 / Store graphics</div>
+            <div>
+              <h2>Built for the listing.</h2>
+              <p class="section-copy">
+                Split-panel feature graphics use the same flat system: type on one
+                side, the mark on the other, a coral rule between. No gradients, no
+                orbit rings, no stock photography.
+              </p>
+            </div>
+          </div>
+          <div class="features">
+            <div class="feature-card">
+              <img src="/brand/feature-caregiver-1024x500.png" alt="CareShift Caregiver feature graphic" />
+            </div>
+            <div class="feature-card">
+              <img src="/brand/feature-organizer-1024x500.png" alt="CareShift Organizer feature graphic" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="system">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">05 / The system</div>
+            <div>
+              <h2>Ink, cream, and one coral thread.</h2>
+              <p class="section-copy">
+                A small, disciplined palette. Ink and cream carry the structure;
+                teal carries the brand; coral marks the human moment. Manrope keeps
+                the interface and the wordmark in the same voice.
+              </p>
+            </div>
+          </div>
+          <div class="system-grid">
+            <div>
+              <div class="swatches">
+                <div class="swatch" style="background: var(--ink)"><span style="color: var(--cream)">INK</span></div>
+                <div class="swatch" style="background: var(--teal)"><span style="color: var(--cream)">TEAL</span></div>
+                <div class="swatch" style="background: var(--coral)"><span style="color: var(--ink)">CORAL</span></div>
+                <div class="swatch" style="background: var(--cream)"><span>CREAM</span></div>
+                <div class="swatch" style="background: var(--mint)"><span>MINT</span></div>
+              </div>
+              <div class="type-spec">
+                <div class="aa">Aa</div>
+                <div class="meta"><strong>Manrope</strong> · 800 / 700 / 500 · wordmark + interface</div>
+              </div>
+            </div>
+            <div>
+              <img src="/brand/brand-board.png" alt="CareShift v6 brand board" style="border: 1px solid var(--line); border-radius: 22px" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assets">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">06 / Assets</div>
+            <div>
+              <h2>Everything in one place.</h2>
+              <p class="section-copy">
+                Download the selected v6 assets. The Play listing and Android
+                launcher are the next step.
+              </p>
+            </div>
+          </div>
+          <div class="download-list">
+            <a href="/brand/icon-caregiver-512.png" download>Caregiver icon 512 <span>PNG</span></a>
+            <a href="/brand/icon-organizer-512.png" download>Organizer icon 512 <span>PNG</span></a>
+            <a href="/brand/icon-caregiver-1024.png" download>Caregiver icon 1024 <span>PNG</span></a>
+            <a href="/brand/icon-organizer-1024.png" download>Organizer icon 1024 <span>PNG</span></a>
+            <a href="/brand/logo-stacked-dark.png" download>Stacked lockup / dark <span>PNG</span></a>
+            <a href="/brand/logo-stacked-light.png" download>Stacked lockup / light <span>PNG</span></a>
+            <a href="/brand/logo-horizontal-light.png" download>Horizontal lockup / light <span>PNG</span></a>
+            <a href="/brand/logo-horizontal-dark.png" download>Horizontal lockup / dark <span>PNG</span></a>
+            <a href="/brand/feature-caregiver-1024x500.png" download>Caregiver feature graphic <span>PNG</span></a>
+            <a href="/brand/feature-organizer-1024x500.png" download>Organizer feature graphic <span>PNG</span></a>
+            <a href="/brand/mark-light.png" download>Mark / light <span>PNG</span></a>
+            <a href="/brand/mark-dark.png" download>Mark / dark <span>PNG</span></a>
+          </div>
+
+          <div class="callout" style="margin-top: 34px">
+            <p>
+              <strong>Selected direction.</strong> v6 — The Shift Cut — is now the
+              CareShift brand. Next: launcher icons, AAB rebuilds, and the new Play
+              listing assets. Every earlier version is preserved in the archive.
+            </p>
+            <a class="button" href="/brand/versions/">Version archive</a>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <div class="wrap">
+        <span>CareShift · The Shift Cut · v6</span>
+        <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/brand/versions/">Version archive</a></span>
+      </div>
+    </footer>
   </body>
 </html>

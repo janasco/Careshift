@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CareShift — Brand version archive</title>
+<meta name="description" content="Every CareShift brand version, from v1 to v7. v6 — The Shift Cut is the selected brand." />
+<meta name="theme-color" content="#092623" />
+<link rel="icon" href="/brand/icon-caregiver-512.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ink: #092623; --teal: #0e6b62; --coral: #f26d7d; --cream: #f6f1e7; --mint: #cfe9e2;
+  --muted: #60706a; --line: rgba(9, 38, 35, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font: 16px/1.6 "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+header { border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; }
+.nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.03em; font-size: 1.08rem; text-decoration: none; }
+.nav-brand img { width: 36px; height: 36px; border-radius: 9px; }
+.nav-meta { display: flex; gap: 16px; color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.nav-meta a { color: var(--teal); text-decoration: none; }
+.archive-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 0; color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.archive-bar a { color: var(--teal); text-decoration: none; }
+.hero { padding: 46px 0 30px; }
+.eyebrow { color: var(--teal); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 12px; }
+h1 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 0.98; letter-spacing: -0.055em; font-weight: 800; }
+h1 em { font-style: normal; color: var(--coral); }
+.lede { max-width: 700px; margin: 18px 0 0; color: var(--muted); font-size: 1.04rem; }
+.badge { display: inline-flex; margin-top: 18px; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+section { padding: 34px 0; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 16px; font-size: 1.35rem; letter-spacing: -0.03em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: rgba(255, 255, 255, 0.28); }
+.card.dark { background: var(--ink); border-color: var(--ink); }
+.card img { width: 100%; display: block; }
+.card .meta { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 0.74rem; font-weight: 700; }
+.card.dark .meta { border-color: rgba(246, 241, 231, 0.14); color: var(--cream); }
+.card .meta a { color: var(--teal); text-decoration: none; }
+.card.dark .meta a { color: var(--mint); }
+.features { display: grid; gap: 16px; }
+.feature { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.feature img { width: 100%; }
+.logos { display: grid; gap: 16px; }
+.logo-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: rgba(255, 255, 255, 0.28); }
+.logo-card.dark { background: var(--ink); border-color: var(--ink); }
+.logo-card img { width: 100%; }
+.logo-card .meta { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 0.74rem; font-weight: 700; display: flex; justify-content: space-between; }
+.logo-card.dark .meta { border-color: rgba(246, 241, 231, 0.14); color: var(--cream); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--cream); border: 1px solid var(--ink); font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+.button.secondary { background: transparent; color: var(--ink); }
+footer { padding: 30px 0 46px; color: var(--muted); font-size: 0.76rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
+@media (max-width: 620px) { .nav-meta span { display: none; } }
+
+.versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+.version-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: rgba(255,255,255,0.3); text-decoration: none; display: flex; flex-direction: column; transition: transform .15s ease; }
+.version-card:hover { transform: translateY(-2px); }
+.thumb { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--cream); padding: 18px; }
+.thumb.dark { background: var(--ink); }
+.thumb img { width: 120px; height: 120px; border-radius: 26px; }
+.version-body { padding: 18px 20px 20px; }
+.version-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.version-tag { font-size: .68rem; font-weight: 800; letter-spacing: .14em; color: var(--coral); }
+.current { margin-left: auto; padding: 4px 8px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: .58rem; font-weight: 800; letter-spacing: .1em; }
+.version-body h2 { margin: 0 0 6px; font-size: 1.12rem; }
+.version-body p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="nav-brand" href="/brand/"><img src="/brand/icon-caregiver-512.png" alt="" />CareShift</a><div class="nav-meta"><span>Brand archive</span><a href="/brand/">Current brand</a></div></div></header>
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Brand archive / v1 → v7</p>
+    <h1>Every version.<br /><em>One current brand.</em></h1>
+    <p class="lede">Seven passes at the CareShift identity. v6 — The Shift Cut — is selected. The rest are preserved here as standalone folders.</p>
+    <div class="actions"><a class="button" href="/brand/">Open current v6</a><a class="button secondary" href="/brand/v7/">See v7 Care Card</a></div>
+  </div>
+  <div class="wrap versions"><a class="version-card" href="/brand/v1/">
+      <div class="thumb dark"><img src="/brand/v1/icon-caregiver-512.png" alt="CareShift Solid Heart icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V1</span></div>
+        <h2>Solid Heart</h2>
+        <p>The original mark: a solid white heart on a deep teal field, with the first feature graphic.</p>
+      </div>
+    </a><a class="version-card" href="/brand/v2/">
+      <div class="thumb dark"><img src="/brand/v2/icon-caregiver-512.png" alt="CareShift Glossy Heart icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V2</span></div>
+        <h2>Glossy Heart</h2>
+        <p>The first glossy pass: a solid heart, a smile arc, and a coral spark.</p>
+      </div>
+    </a><a class="version-card" href="/brand/v3/">
+      <div class="thumb dark"><img src="/brand/v3/icon-caregiver-512.png" alt="CareShift Premium Heart icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V3</span></div>
+        <h2>Premium Heart</h2>
+        <p>The premium pass: a dimensional heart with orbit rings and a polished feature graphic.</p>
+      </div>
+    </a><a class="version-card" href="/brand/v4/">
+      <div class="thumb"><img src="/brand/v4/caregiver-icon-512.png" alt="CareShift Shift Heart icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V4</span></div>
+        <h2>Shift Heart</h2>
+        <p>A split heart with an S-shaped handoff. The bridge between the heart era and the Shift Cut.</p>
+      </div>
+    </a><a class="version-card" href="/brand/v5/">
+      <div class="thumb dark"><img src="/brand/v5/icon-caregiver-512.png" alt="CareShift C-Heart icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V5</span></div>
+        <h2>C-Heart</h2>
+        <p>Two C halves share a heart-shaped negative space. The mark is an outline, not a solid heart.</p>
+      </div>
+    </a><a class="version-card" href="/brand/v5b/">
+      <div class="thumb dark"><img src="/brand/v5b/icon-caregiver-512.png" alt="CareShift C-Heart / Coral S icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V5B</span></div>
+        <h2>C-Heart / Coral S</h2>
+        <p>The same C-heart icon set, with a coral S in the wordmark. A wordmark accent test, not a separate icon.</p>
+      </div>
+    </a><a class="version-card" href="/brand/">
+      <div class="thumb dark"><img src="/brand/icon-caregiver-512.png" alt="CareShift Shift Cut icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V6</span><span class="current">CURRENT</span></div>
+        <h2>Shift Cut</h2>
+        <p>A bold S cut once. Two shifts, one shared record. The selected CareShift brand.</p>
+      </div>
+    </a><a class="version-card" href="/brand/v7/">
+      <div class="thumb"><img src="/brand/v7/icon-caregiver-512.png" alt="CareShift Care Card icon" /></div>
+      <div class="version-body">
+        <div class="version-top"><span class="version-tag">V7</span></div>
+        <h2>Care Card</h2>
+        <p>A tilted care record, a folded handoff, and one coral person. An explored direction after v6.</p>
+      </div>
+    </a></div>
+</main>
+<footer><div class="wrap"><span>CareShift · Brand archive</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/brand/">Current brand</a></span></div></footer>
+</body>
+</html>
