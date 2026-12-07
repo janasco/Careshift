@@ -463,6 +463,9 @@ export default function Landing() {
               <Link to="/privacy" className="hover:text-foreground">
                 Privacy
               </Link>
+              <Link to="/terms" className="hover:text-foreground">
+                Terms
+              </Link>
               <Link to="/data-deletion" className="hover:text-foreground">
                 Data deletion
               </Link>

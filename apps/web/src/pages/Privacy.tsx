@@ -177,6 +177,9 @@ export default function Privacy() {
           <Link to="/" className="font-semibold text-primary">
             Home
           </Link>
+          <Link to="/terms" className="font-semibold text-primary">
+            Terms
+          </Link>
           <Link to="/data-deletion" className="font-semibold text-primary">
             Data deletion
           </Link>

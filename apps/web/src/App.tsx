@@ -15,6 +15,7 @@ const Landing = lazyPage(() => import("./pages/Landing"));
 const AuthPage = lazyPage(() => import("./pages/Auth"));
 const Privacy = lazyPage(() => import("./pages/Privacy"));
 const DataDeletion = lazyPage(() => import("./pages/DataDeletion"));
+const Terms = lazyPage(() => import("./pages/Terms"));
 const AdminDashboard = lazyPage(() => import("./pages/admin/AdminDashboard"));
 const TodaySchedule = lazyPage(() => import("./pages/admin/TodaySchedule"));
 const VitalSigns = lazyPage(() => import("./pages/admin/VitalSigns"));
@@ -80,6 +81,7 @@ export function App() {
         <Route path="/auth" element={<AuthPage redirectAfterAuth="/dashboard" />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/data-deletion" element={<DataDeletion />} />
+        <Route path="/terms" element={<Terms />} />
 
         {/* Caregiver */}
         <Route

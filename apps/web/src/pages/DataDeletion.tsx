@@ -77,6 +77,9 @@ export default function DataDeletion() {
           <Link to="/" className="font-semibold text-primary">
             Home
           </Link>
+          <Link to="/terms" className="font-semibold text-primary">
+            Terms
+          </Link>
           <Link to="/privacy" className="font-semibold text-primary">
             Privacy
           </Link>
