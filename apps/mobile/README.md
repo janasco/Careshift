@@ -59,7 +59,7 @@ Admin accounts are intentionally redirected to the website.
 ## Current screens
 
 - **Checklist** — today's tasks and one-tap completion
-- **Visit** — GPS clock-in/out, live visit timer, handover notes
+- **Visit** — GPS clock-in/out (location permission and a GPS fix are required), live visit timer, handover notes
 - **Meds** — today's doses, Given / Skip / Reset, low-stock warnings
 - **Care** — add vital signs and care events, plus recent history
 - **Handoff** — latest vitals, medications, care events, visit status, and open issues (from the Checklist screen)

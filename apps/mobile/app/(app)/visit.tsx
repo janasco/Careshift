@@ -29,9 +29,19 @@ type Visit = {
 };
 
 async function getLocation() {
+  const servicesEnabled = await Location.hasServicesEnabledAsync();
+  if (!servicesEnabled) {
+    throw new Error("Location services are off. Turn on GPS and try again.");
+  }
+
+  const permission = await Location.requestForegroundPermissionsAsync();
+  if (permission.status !== "granted") {
+    throw new Error(
+      "Location permission is required to clock in and out. Enable it in Android settings and try again.",
+    );
+  }
+
   try {
-    const { status } = await Location.requestForegroundPermissionsAsync();
-    if (status !== "granted") return {};
     const position = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
     });
@@ -41,7 +51,9 @@ async function getLocation() {
       accuracy: position.coords.accuracy ?? undefined,
     };
   } catch {
-    return {};
+    throw new Error(
+      "Could not get a GPS fix. Move to an open area and try again.",
+    );
   }
 }
 
@@ -77,12 +89,7 @@ export default function VisitScreen() {
     try {
       const location = await getLocation();
       await clockIn.mutateAsync({ date: today, ...location });
-      Alert.alert(
-        "Clocked in",
-        location.lat != null
-          ? "Your location was recorded."
-          : "GPS was unavailable, so this visit has no location.",
-      );
+      Alert.alert("Clocked in", "Your location was recorded for this visit.");
     } catch (error) {
       Alert.alert(
         "Could not clock in",
@@ -171,7 +178,7 @@ export default function VisitScreen() {
           <Text style={styles.gpsValue}>
             {visit?.clockInLat != null
               ? "Clock-in location recorded"
-              : "No clock-in location"}
+              : "Location required for clock-in/out"}
             {visit?.status === "completed"
               ? visit.clockOutLat != null
                 ? " · Clock-out location recorded"
@@ -185,7 +192,7 @@ export default function VisitScreen() {
             onPress={() =>
               Alert.alert(
                 "Clock in?",
-                "Your location will be recorded when permission is granted.",
+                "A GPS fix is required. Your location will be recorded for this visit.",
                 [
                   { text: "Cancel", style: "cancel" },
                   { text: "Clock in", onPress: doClockIn },
@@ -208,7 +215,7 @@ export default function VisitScreen() {
             onPress={() =>
               Alert.alert(
                 "Clock out?",
-                "Make sure all checklist tasks are completed or reported before clocking out.",
+                "Make sure all checklist tasks are completed or reported before clocking out. Your location will be recorded.",
                 [
                   { text: "Cancel", style: "cancel" },
                   { text: "Clock out", style: "destructive", onPress: doClockOut },
@@ -232,7 +239,8 @@ export default function VisitScreen() {
 
         <Text style={styles.hint}>
           Clock-out is blocked while checklist tasks are still pending. Complete
-          them or report an issue first.
+          them or report an issue first. A location fix is required to clock in
+          or out.
         </Text>
       </ScrollView>
     </SafeAreaView>

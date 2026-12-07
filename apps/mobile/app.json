@@ -2,7 +2,7 @@
   "expo": {
     "name": "CareShift Caregiver",
     "slug": "careshift",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "scheme": "careshift",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -26,6 +26,7 @@
     },
     "android": {
       "package": "com.apexsinc.careshift",
+      "versionCode": 2,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
