@@ -9,11 +9,12 @@ caregivers carry out the daily care plan and log notes from their phones.
 >
 > - [`janasco/Careshift`](https://github.com/janasco/Careshift) — this public
 >   repository. Source code and documentation only.
-> - `janasco/careshift-private` — private repository for environment files,
->   credentials, patient imports, and database backups.
+> - `janasco/careshift-private` — private operational documentation and scripts.
+>   Live environment files, credentials, patient imports, and database backups
+>   are stored only on the maintainer machine and are never committed to GitHub.
 >
 > Never commit `.env` files, tokens, API keys, real patient data, or backups to
-> this repository. See [Private configuration](#private-configuration).
+> either repository. See [Private configuration](#private-configuration).
 
 ## Live deployment
 
@@ -86,11 +87,19 @@ CareShift/
 
 ### Private configuration
 
-Environment files and secrets intentionally live outside this repository. If you
-have access to the private repository, clone it as a sibling and link the files:
+Environment files and secrets intentionally live outside both GitHub
+repositories. The private GitHub repository contains deployment scripts and
+documentation only; it does not contain live env files, credentials, patient
+imports, or backups.
+
+Authorized maintainers provision the sensitive files locally in
+`/opt/repo/careshift-private/env` (and `firebase/`, `keys/`, `backups/`). Those
+paths are gitignored and must never be committed. The private scripts repository
+can be cloned separately for its runbooks:
 
 ```bash
 git clone git@github.com:janasco/careshift-private.git /opt/repo/careshift-private
+# provision the local secret files, then:
 CARESHIFT_PUBLIC_DIR=/opt/repo/Careshift \
   /opt/repo/careshift-private/scripts/link-env.sh
 ```
@@ -109,7 +118,7 @@ apps/organizer/google-services.json -> careshift-private/firebase/organizer/goog
 ```
 
 Firebase Android configs contain project identifiers and API keys, so they are
-kept in the private repository and are gitignored here.
+kept in the local private directory, not in GitHub, and are gitignored here.
 
 Without access, start from the committed examples:
 
@@ -159,7 +168,8 @@ npm run prebuild:caregiver && npm run bundle:caregiver
 ```
 
 The bundle is written to `android/app/build/outputs/bundle/release/app-release.aab`.
-Signing keys and Play Console credentials are kept in the private repository.
+Signing keys and Play Console credentials are kept in the local private
+directory, not in GitHub.
 
 ## Cloudflare API
 

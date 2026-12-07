@@ -61,9 +61,9 @@ Play Console.
 ### Firebase config
 
 Android builds require `apps/organizer/google-services.json` in the app root.
-The file is gitignored and linked from the private repo by authorized
-maintainers. Without it, Firebase-backed native builds will not configure
-correctly.
+The file is gitignored and linked from the local private directory by authorized
+maintainers. It is not stored in GitHub. Without it, Firebase-backed native
+builds will not configure correctly.
 
 ## Screens
 
