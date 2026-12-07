@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareShift brand assets</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --teal: #0f766e;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #f0fdfa 0%, var(--bg) 280px);
+        color: var(--ink);
+        font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main { max-width: 1100px; margin: 0 auto; padding: 48px 20px 72px; }
+      h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 8px; letter-spacing: -0.03em; }
+      .lead { color: var(--muted); margin: 0 0 32px; max-width: 680px; }
+      .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 8px 24px rgb(15 23 42 / 0.05);
+      }
+      h2 { margin: 0 0 4px; font-size: 1.25rem; }
+      .sub { color: var(--muted); margin: 0 0 18px; font-size: 0.9rem; }
+      .icon-row { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+      .icon-row img { width: 132px; height: 132px; border-radius: 28px; border: 1px solid var(--line); }
+      .icon-copy { color: var(--muted); font-size: 0.85rem; }
+      .feature { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; }
+      .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .links a {
+        color: var(--teal);
+        border: 1px solid #99f6e4;
+        background: #f0fdfa;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-weight: 650;
+        font-size: 0.82rem;
+        text-decoration: none;
+      }
+      .links a:hover { background: #ccfbf1; }
+      .note { margin-top: 30px; color: var(--muted); font-size: 0.85rem; }
+      code { background: #f1f5f9; border-radius: 5px; padding: 2px 5px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>CareShift brand assets</h1>
+      <p class="lead">
+        New Play Store icons and feature graphics for the two Android apps. The
+        caregiver mark is a heart cradled by hands; the organizer mark is a care
+        calendar with a heart and check mark.
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>CareShift Caregiver</h2>
+          <p class="sub">Heart-in-hands mark · teal family palette</p>
+          <div class="icon-row">
+            <img src="/brand/caregiver-icon-1024.png" alt="CareShift Caregiver icon" />
+            <div class="icon-copy">
+              Play Store icon<br />
+              512 × 512 PNG<br />
+              <code>caregiver-icon-512.png</code>
+            </div>
+          </div>
+          <img class="feature" src="/brand/caregiver-feature-1024x500.png" alt="CareShift Caregiver feature graphic" />
+          <div class="links">
+            <a href="/brand/caregiver-icon-512.png" download>Download 512 icon</a>
+            <a href="/brand/caregiver-icon-1024.png" download>Download 1024 icon</a>
+            <a href="/brand/caregiver-feature-1024x500.png" download>Download feature graphic</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>CareShift Organizer</h2>
+          <p class="sub">Care calendar mark · teal + navy family palette</p>
+          <div class="icon-row">
+            <img src="/brand/organizer-icon-1024.png" alt="CareShift Organizer icon" />
+            <div class="icon-copy">
+              Play Store icon<br />
+              512 × 512 PNG<br />
+              <code>organizer-icon-512.png</code>
+            </div>
+          </div>
+          <img class="feature" src="/brand/organizer-feature-1024x500.png" alt="CareShift Organizer feature graphic" />
+          <div class="links">
+            <a href="/brand/organizer-icon-512.png" download>Download 512 icon</a>
+            <a href="/brand/organizer-icon-1024.png" download>Download 1024 icon</a>
+            <a href="/brand/organizer-feature-1024x500.png" download>Download feature graphic</a>
+          </div>
+        </section>
+      </div>
+
+      <p class="note">
+        These are draft brand assets for Play Store setup. The app launcher icons
+        can be updated in the next AAB build once the direction is approved.
+      </p>
+    </main>
+  </body>
+</html>
